@@ -31,3 +31,33 @@
   });},{rootMargin:'200px 0px'});
   vids.forEach(function(v){io.observe(v);});
 })();
+
+// a link straight to a project opens its details
+(function(){
+  function go(){var p=location.hash.length>1&&document.getElementById(location.hash.slice(1)),d=p&&p.querySelector('details');if(d)d.open=true;}
+  addEventListener('hashchange',go);go();
+})();
+
+// certificate pictures open large, a click or Esc closes them
+(function(){
+  var t=document.querySelectorAll('a.thumb'); if(!t.length||!window.HTMLDialogElement) return;
+  var d=document.createElement('dialog'), i=new Image(); d.className='big'; d.appendChild(i); document.body.appendChild(d);
+  t.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();i.src=a.href;i.alt=a.getAttribute('aria-label');d.showModal();});});
+  d.addEventListener('click',function(){d.close();});
+})();
+
+// tables and captions: on a phone they keep the shape they have on a computer and get smaller to fit
+(function(){
+  var T=document.querySelectorAll('main table'), C=document.querySelectorAll('figcaption,.cap,.paper caption');
+  function one(e,max,min){
+    var box=e.parentNode.clientWidth, s=e.style; s.whiteSpace='nowrap'; s.fontSize=max+'px'; s.width='max-content';
+    var w=e.getBoundingClientRect().width, f=Math.floor(Math.min(max,max*box/w*.985)*10)/10; s.width='';
+    if(f<min){s.whiteSpace='';return false;} s.fontSize=f+'px'; return true;
+  }
+  function fit(){
+    var phone=innerWidth<=760;
+    T.forEach(function(t){t.style.fontSize=t.style.whiteSpace='';if(phone&&!one(t,15.5,9.2))t.style.fontSize='10.4px';});
+    C.forEach(function(c){c.style.fontSize=c.style.whiteSpace='';if(phone)one(c,14.5,10);});
+  }
+  fit();if(document.fonts)document.fonts.ready.then(fit);var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;fit();}});
+})();
