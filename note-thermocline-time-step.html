@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choosing the time step for a thermocline tank | Ahmed Mahgoub</title>
+<meta name="description" content="Charging a hot and cold storage tank in Ansys Fluent, with time steps of 0.5 s and 0.25 s.">
+<link rel="canonical" href="https://ahmedmahg.github.io/AhmedMahgoub/note-thermocline-time-step.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmedmahg.github.io/AhmedMahgoub/note-thermocline-time-step.html">
+<meta property="og:title" content="Choosing the time step for a thermocline tank">
+<meta property="og:description" content="Charging a hot and cold storage tank in Ansys Fluent, with time steps of 0.5 s and 0.25 s.">
+<meta property="og:image" content="https://ahmedmahg.github.io/AhmedMahgoub/images/share-note.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a href="index.html" class="logo"><img src="images/logo.svg" alt="">Ahmed Mahgoub</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars"></i></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="experience.html">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="cv.html">Certifications</a>
+      <a href="guide/index.html">Study Abroad Guide</a>
+      <a href="research.html" class="active">R&amp;D Notes</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+<article class="note">
+  <p class="nd"><a href="research.html">R&amp;D Notes</a> · December 2026</p>
+  <h1>Choosing the time step for a thermocline tank</h1>
+  <p class="nl">A thermocline tank keeps hot and cold fluid together in one tank. Hot fluid enters at the top and pushes the cold fluid out at the bottom. The thin layer between them, the thermocline, moves down as the tank charges.</p>
+  <p>A simulation has to follow that layer for about an hour of real time. With half the time step you need twice as many steps, so I ran the same case with 0.5 s and 0.25 s to see what the extra time buys.</p>
+  <figure><video muted loop playsinline preload="none" poster="notes/thermocline.jpg" data-src="notes/thermocline.mp4" aria-label="Temperature in the tank during charging, with time steps of 0.5 s and 0.25 s"></video><figcaption><b>Figure 1.</b> The tank while charging.</figcaption></figure>
+  <p>T* is 0 for cold (450 K) and 1 for hot (750 K). The simulation is 2D, and the 3D view is the same result turned around the axis.</p>
+  <h2>The case</h2>
+  <div class="nrow"><div><table class="nt"><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Tank</th><td>Test tank from Parida et al. (2022), case I</td></tr><tr><th scope="row">Inlet</th><td>6 L/min at 750 K</td></tr><tr><th scope="row">Tank at the start</th><td>450 K</td></tr><tr><th scope="row">Model</th><td>2D axisymmetric, transient</td></tr><tr><th scope="row">Software</th><td>Ansys Fluent 17.2 and CFD-Post</td></tr><tr><th scope="row">Time steps</th><td>0.5 s and 0.25 s</td></tr><tr><th scope="row">3D model</th><td>SolidWorks, built with a Python script</td></tr></tbody></table></div>
+  <figure><img src="notes/thermocline-tank.webp" alt="Cut view of the tank" width="305" height="545"><figcaption><b>Figure 2.</b> The tank in SolidWorks.</figcaption></figure></div>
+  <h2>Results</h2>
+  <table class="nt"><thead><tr><th scope="col">After 1719 s</th><th scope="col">0.5 s</th><th scope="col">0.25 s</th><th scope="col">Difference</th></tr></thead><tbody><tr><th scope="row">Thermocline height</th><td>0.919 m</td><td>0.903 m</td><td>16 mm</td></tr><tr><th scope="row">Stored energy</th><td>about 39 kWh</td><td>about 39 kWh</td><td>about 0.3%</td></tr></tbody></table>
+  <p>The stored energy and the position of the layer barely move, and the mean tank temperature differs by 0.4 K at most. The hot layer at the top does change: it is 6 to 11 K cooler with 0.25 s. That is where the inlet jet mixes with the tank, and it is the part that feels the time step.</p>
+  <p>So for energy and for the thermocline, 0.5 s is enough here. For temperatures close to the inlet, I would use the smaller step.</p>
+</article>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <p><a href="mailto:ahmed.mahgoubu@gmail.com"><img src="images/foot-gmail.svg" alt="">ahmed.mahgoubu@gmail.com</a><a href="https://www.linkedin.com/in/ahmed-mahgoub-528918188"><img src="images/foot-linkedin.svg" alt="">LinkedIn</a></p>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
