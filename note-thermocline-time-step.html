@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=20261228">
 </head>
 <body>
 
@@ -37,11 +37,12 @@
 
 <main class="container">
 <article class="note">
-  <p class="nd"><a href="research.html">R&amp;D Notes</a> · December 2026</p>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i aria-hidden="true">›</i><a href="research.html">R&amp;D Notes</a><i aria-hidden="true">›</i><span aria-current="page">Choosing the time step for a thermocline tank</span></nav>
   <h1>Choosing the time step for a thermocline tank</h1>
+  <p class="nd">December 2026 · Simulation</p>
   <p class="nl">A thermocline tank keeps hot and cold fluid together in one tank. Hot fluid enters at the top and pushes the cold fluid out at the bottom. The thin layer between them, the thermocline, moves down as the tank charges.</p>
   <p>A simulation has to follow that layer for about an hour of real time. With half the time step you need twice as many steps, so I ran the same case with 0.5 s and 0.25 s to see what the extra time buys.</p>
-  <figure><video muted loop playsinline preload="none" poster="notes/thermocline.jpg" data-src="notes/thermocline.mp4" aria-label="Temperature in the tank during charging, with time steps of 0.5 s and 0.25 s"></video><figcaption><b>Figure 1.</b> The tank while charging.</figcaption></figure>
+  <figure><img src="notes/thermocline-anim.webp" alt="Temperature in the tank during charging, with time steps of 0.5 s and 0.25 s" width="1200" height="750"><figcaption><b>Figure 1.</b> The tank while charging.</figcaption></figure>
   <p>T* is 0 for cold (450 K) and 1 for hot (750 K). The simulation is 2D, and the 3D view is the same result turned around the axis.</p>
   <h2>The case</h2>
   <div class="nrow"><div><table class="nt"><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Tank</th><td>Test tank from Parida et al. (2022), case I</td></tr><tr><th scope="row">Inlet</th><td>6 L/min at 750 K</td></tr><tr><th scope="row">Tank at the start</th><td>450 K</td></tr><tr><th scope="row">Model</th><td>2D axisymmetric, transient</td></tr><tr><th scope="row">Software</th><td>Ansys Fluent 17.2 and CFD-Post</td></tr><tr><th scope="row">Time steps</th><td>0.5 s and 0.25 s</td></tr><tr><th scope="row">3D model</th><td>SolidWorks, built with a Python script</td></tr></tbody></table></div>
@@ -50,6 +51,9 @@
   <table class="nt"><thead><tr><th scope="col">After 1719 s</th><th scope="col">0.5 s</th><th scope="col">0.25 s</th><th scope="col">Difference</th></tr></thead><tbody><tr><th scope="row">Thermocline height</th><td>0.919 m</td><td>0.903 m</td><td>16 mm</td></tr><tr><th scope="row">Stored energy</th><td>about 39 kWh</td><td>about 39 kWh</td><td>about 0.3%</td></tr></tbody></table>
   <p>The stored energy and the position of the layer barely move, and the mean tank temperature differs by 0.4 K at most. The hot layer at the top does change: it is 6 to 11 K cooler with 0.25 s. That is where the inlet jet mixes with the tank, and it is the part that feels the time step.</p>
   <p>So for energy and for the thermocline, 0.5 s is enough here. For temperatures close to the inlet, I would use the smaller step.</p>
+  <section class="more"><h2>More notes</h2>
+  <a class="mi" href="note-stiffener-direction.html"><img src="notes/stiffener-pressure.jpg" alt="" loading="lazy"><div><span>December 2026 · Simulation</span><b>Effect of stiffener direction on a flat tank wall</b></div></a>
+  <a class="back" href="research.html">All R&amp;D Notes</a></section>
 </article>
 </main>
 

@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=20261228">
 </head>
 <body>
 
@@ -37,8 +37,9 @@
 
 <main class="container">
 <article class="note">
-  <p class="nd"><a href="research.html">R&amp;D Notes</a> · December 2026</p>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i aria-hidden="true">›</i><a href="research.html">R&amp;D Notes</a><i aria-hidden="true">›</i><span aria-current="page">Effect of stiffener direction on a flat tank wall</span></nav>
   <h1>Effect of stiffener direction on a flat tank wall</h1>
+  <p class="nd">December 2026 · Simulation</p>
   <p class="nl">Flat tank walls bend outward under liquid pressure. Stiffeners hold them, and they can run across the tank or along it.</p>
   <p>I ran the same tank section with no stiffeners, with transverse stiffeners, and with longitudinal stiffeners. Both types use almost the same weight of steel, so only the direction and layout change.</p>
   <figure><img src="notes/stiffener-pressure-anim.webp" alt="Movement of the tank wall under liquid pressure in the three cases" width="1200" height="450"><figcaption><b>Figure 1.</b> Movement under liquid pressure.</figcaption></figure>
@@ -52,6 +53,9 @@
   <figure><img src="notes/stiffener-heat-anim.webp" alt="Stress in the tank with liquid pressure and heat in the three cases" width="1200" height="450" loading="lazy"><figcaption><b>Figure 3.</b> Stress with liquid pressure and heat.</figcaption></figure>
   <p>The movement here is drawn 10 times larger than real. The stress sits where the hot side meets the cold side, and it is the same in all three cases.</p>
   <p>So stiffeners solve the pressure, and their direction decides which plate gets the most help. They do not remove the thermal stress.</p>
+  <section class="more"><h2>More notes</h2>
+  <a class="mi" href="note-thermocline-time-step.html"><img src="notes/thermocline.jpg" alt="" loading="lazy"><div><span>December 2026 · Simulation</span><b>Choosing the time step for a thermocline tank</b></div></a>
+  <a class="back" href="research.html">All R&amp;D Notes</a></section>
 </article>
 </main>
 

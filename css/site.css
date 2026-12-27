@@ -326,3 +326,9 @@ main p,main li{text-wrap:pretty}main h2,main h3,.job .co,.job .meta{text-wrap:ba
 @media(max-width:700px){.xpage h2{font-size:23px}.xpage .xp{padding:4px 16px}.xpage .job{padding:20px 0}
 .xpage .job>div>ul:not(.roles),.xpage .job>div>p.d,.xpage .job ul.roles{margin-left:-60px}}
 @media(max-width:700px){.tilesh{grid-template-columns:minmax(0,1fr);gap:18px}}
+
+/* notes: path at the top, other notes at the end */
+.crumb{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:17px;color:#666;white-space:nowrap}.crumb a{color:var(--navy);font-weight:600;text-underline-offset:4px}.crumb i{font-style:normal;color:#999}.crumb span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.note .crumb~h1{margin-bottom:8px}.note h1+.nd{margin-bottom:20px}
+.note .more{border-top:3px double #1a1a1a;margin-top:52px;padding-top:26px}.note .more h2{margin:0 0 18px}.more .mi{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:center;color:inherit;text-decoration:none;margin-bottom:30px}.more .mi img{display:block;width:100%;height:160px;object-fit:contain;border:1px solid #e2e2e2;background:#fff}.more .mi b{display:block;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:24px;line-height:1.25;color:#1a1a1a}.more .mi:hover b{text-decoration:underline;text-underline-offset:5px}.more .mi span{display:block;font-size:17px;color:#666;margin-bottom:4px}.more .back{font-weight:600;color:var(--navy);text-underline-offset:4px}
+@media(max-width:700px){.crumb{font-size:15px;gap:7px;margin-bottom:16px}.more .mi{grid-template-columns:120px minmax(0,1fr);gap:16px}.more .mi img{height:92px}.more .mi b{font-size:18px}.more .mi span{font-size:14px}}
