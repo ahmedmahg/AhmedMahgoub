@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Effect of stiffener direction on a flat tank wall | Ahmed Mahgoub</title>
+<meta name="description" content="A rectangular tank section with no stiffeners, transverse stiffeners and longitudinal stiffeners.">
+<link rel="canonical" href="https://ahmedmahg.github.io/AhmedMahgoub/note-stiffener-direction.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmedmahg.github.io/AhmedMahgoub/note-stiffener-direction.html">
+<meta property="og:title" content="Effect of stiffener direction on a flat tank wall">
+<meta property="og:description" content="A rectangular tank section with no stiffeners, transverse stiffeners and longitudinal stiffeners.">
+<meta property="og:image" content="https://ahmedmahg.github.io/AhmedMahgoub/images/share-stiffener.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a href="index.html" class="logo"><img src="images/logo.svg" alt="">Ahmed Mahgoub</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars"></i></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="experience.html">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="cv.html">Certifications</a>
+      <a href="guide/index.html">Study Abroad Guide</a>
+      <a href="research.html" class="active">R&amp;D Notes</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+<article class="note">
+  <p class="nd"><a href="research.html">R&amp;D Notes</a> · December 2026</p>
+  <h1>Effect of stiffener direction on a flat tank wall</h1>
+  <p class="nl">Flat tank walls bend outward under liquid pressure. Stiffeners hold them, and they can run across the tank or along it.</p>
+  <p>I ran the same tank section with no stiffeners, with transverse stiffeners, and with longitudinal stiffeners. Both types use almost the same weight of steel, so only the direction and layout change.</p>
+  <figure><video muted loop playsinline preload="none" poster="notes/stiffener-pressure.jpg" data-src="notes/stiffener-pressure.mp4" aria-label="Movement of the tank wall under liquid pressure in the three cases"></video><figcaption><b>Figure 1.</b> Movement under liquid pressure.</figcaption></figure>
+  <p>The movement is drawn 40 times larger than real. This is a section of a longer rectangular tank, so the roof edge at the cut end sags more than it would in the full tank.</p>
+  <h2>The case</h2>
+  <table class="nt"><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Model</th><td>Section of a rectangular tank, shell elements</td></tr><tr><th scope="row">Wall</th><td>8 mm steel</td></tr><tr><th scope="row">Stiffeners</th><td>100 x 100 x 6 mm box section, closed by the tank plate</td></tr><tr><th scope="row">Transverse</th><td>2 frames over the long walls and the roof</td></tr><tr><th scope="row">Longitudinal</th><td>2 belts on each long wall</td></tr><tr><th scope="row">Load 1</th><td>Liquid pressure and roof weight</td></tr><tr><th scope="row">Load 2</th><td>Load 1, with one side 190 °C hotter than the other</td></tr><tr><th scope="row">Software</th><td>SolidWorks Simulation, linear static, run with a Python script</td></tr></tbody></table>
+  <figure><img src="notes/stiffener-cases.webp" alt="The tank section with no stiffeners, transverse stiffeners and longitudinal stiffeners" width="1500" height="560" loading="lazy"><figcaption><b>Figure 2.</b> The three cases without load.</figcaption></figure>
+  <h2>Results</h2>
+  <table class="nt"><thead><tr><th scope="col">Result</th><th scope="col">None</th><th scope="col">Transverse</th><th scope="col">Longitudinal</th></tr></thead><tbody><tr><th scope="row">Stiffener steel</th><td>0</td><td>174 kg</td><td>173 kg</td></tr><tr><th scope="row">Wall bulge, pressure</th><td>14.3 mm</td><td>1.9 mm</td><td>0.8 mm</td></tr><tr><th scope="row">Wall stress, pressure</th><td>116 MPa</td><td>30 MPa</td><td>16 MPa</td></tr><tr><th scope="row">Roof stress, pressure</th><td>42 MPa</td><td>11 MPa</td><td>24 MPa</td></tr><tr><th scope="row">Wall stress, pressure and heat</th><td>631 MPa</td><td>630 MPa</td><td>628 MPa</td></tr></tbody></table>
+  <p>Stresses are read 50 mm away from the welds. Longitudinal stiffeners hold the wall best. Transverse stiffeners hold the roof better, because they also run across the top.</p>
+  <figure><video muted loop playsinline preload="none" poster="notes/stiffener-heat.jpg" data-src="notes/stiffener-heat.mp4" aria-label="Stress in the tank with liquid pressure and heat in the three cases"></video><figcaption><b>Figure 3.</b> Stress with liquid pressure and heat.</figcaption></figure>
+  <p>The movement here is drawn 10 times larger than real. The stress sits where the hot side meets the cold side, and it is the same in all three cases.</p>
+  <p>So stiffeners solve the pressure, and their direction decides which plate gets the most help. They do not remove the thermal stress.</p>
+</article>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <p><a href="mailto:ahmed.mahgoubu@gmail.com"><img src="images/foot-gmail.svg" alt="">ahmed.mahgoubu@gmail.com</a><a href="https://www.linkedin.com/in/ahmed-mahgoub-528918188"><img src="images/foot-linkedin.svg" alt="">LinkedIn</a></p>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
