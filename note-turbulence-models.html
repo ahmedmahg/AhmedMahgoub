@@ -55,7 +55,8 @@
   <p>SST and k-epsilon add an eddy viscosity: extra mixing for the eddies that are smaller than the mesh. The laminar model adds none, so it only mixes by the flow the mesh can see.</p>
   <figure><img src="notes/turbulence-models-eddy-anim.webp" alt="Eddy viscosity on the middle plane in SST and k-epsilon, 60 to 420 seconds" width="1200" height="338" loading="lazy"><figcaption><b>Figure 2.</b> Eddy viscosity, SST (left) and k-epsilon.</figcaption></figure>
   <p>k-epsilon puts its mixing at the inlet jets and in the gap of the baffle. SST spreads a weaker mixing over both cells, also in the quiet second cell.</p>
-  <h2>What I learned</h2>
+  <h2>Conclusion</h2>
+  <p>The main result does not depend on the model: the baffle makes the mixed layer three to five times thicker in all three runs. The timing in the second cell and the heat through the plate do depend on it, by up to 26 s and about four times.</p>
   <p>Part of the extra mixing in SST comes from the start. The runs began from the default turbulence values, which are far too high for a still tank, and in the quiet second cell this turbulence fades slowly. The Fluent user's guide asks for a realistic starting turbulence, for example 1 to 10 % intensity.</p>
   <section class="more"><h2>More notes</h2>
   <a class="mi" href="note-stiffener-direction.html"><img src="notes/stiffener-pressure.jpg" alt="" loading="lazy"><div><span>December 2026 · Simulation</span><b>Effect of stiffener direction on a flat tank wall</b></div></a>
