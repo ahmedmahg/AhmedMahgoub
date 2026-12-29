@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turbulence model comparison in Ansys Fluent | Ahmed Mahgoub</title>
+<meta name="description" content="One tank charge run three times in Ansys Fluent: SST k-omega, realizable k-epsilon and laminar.">
+<link rel="canonical" href="https://ahmedmahg.github.io/AhmedMahgoub/note-turbulence-models.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmedmahg.github.io/AhmedMahgoub/note-turbulence-models.html">
+<meta property="og:title" content="Turbulence model comparison in Ansys Fluent">
+<meta property="og:description" content="One tank charge run three times in Ansys Fluent: SST k-omega, realizable k-epsilon and laminar.">
+<meta property="og:image" content="https://ahmedmahg.github.io/AhmedMahgoub/notes/turbulence-models.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="css/site.css?v=20261228">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a href="index.html" class="logo"><img src="images/logo.svg" alt="">Ahmed Mahgoub</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars"></i></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="experience.html">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="cv.html">Certifications</a>
+      <a href="guide/index.html">Study Abroad Guide</a>
+      <a href="research.html" class="active">R&amp;D Notes</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+<article class="note">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i aria-hidden="true">›</i><a href="research.html">R&amp;D Notes</a><i aria-hidden="true">›</i><span aria-current="page">Turbulence model comparison in Ansys Fluent</span></nav>
+  <h1>Turbulence model comparison in Ansys Fluent</h1>
+  <p class="nd">December 2026 · Simulation</p>
+  <p class="nl">Same tank, three turbulence models. A CFD result depends on the turbulence model, and I wanted to see how much on a real case.</p>
+  <p>The case is two cells of an oil storage tank, with an over-under baffle between them. Hot oil enters the first cell from a pipe distributor, passes under one plate and over the other, and fills the second cell. I ran the same charge three times and changed only the turbulence model.</p>
+  <figure><img src="notes/turbulence-models-anim.webp" alt="Temperature in the three models with live temperature curves, 60 to 420 seconds" width="1200" height="676"><figcaption><b>Figure 1.</b> The charge in the three models, 60 to 420 s.</figcaption></figure>
+  <p>Top row: temperature in 3D. Middle row: temperature and flow on the middle plane. Bottom row: temperature against height on a line before the baffle and on a line after it, and the thickness of the mixed layer after the baffle.</p>
+  <h2>The case</h2>
+  <table class="nt"><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Model</th><td>Two tank cells and the baffle, 3D</td></tr><tr><th scope="row">Charge</th><td>Oil at 250 °C into oil at 60 °C, 21.5 kg/s, 600 s</td></tr><tr><th scope="row">Walls</th><td>Insulated, heat loss to air at 25 °C</td></tr><tr><th scope="row">Time step</th><td>0.1 to 1 s, 20 iterations per step</td></tr><tr><th scope="row">Model 1</th><td>SST k-omega</td></tr><tr><th scope="row">Model 2</th><td>Realizable k-epsilon, enhanced wall treatment</td></tr><tr><th scope="row">Model 3</th><td>Laminar</td></tr><tr><th scope="row">Software</th><td>Ansys Fluent 17.2 and CFD-Post, run with journal scripts</td></tr></tbody></table>
+  <h2>Results</h2>
+  <p>The mixed layer is the band between hot and cold oil, where the temperature is between 10 % and 90 % of the way from 60 °C to 250 °C. I read it on a vertical line of ten probes, one line before the baffle and one after it, with the temperature taken as linear between the probes. A thin layer means the hot and cold oil stay apart.</p>
+  <table class="nt"><thead><tr><th scope="col">Result</th><th scope="col">SST</th><th scope="col">k-epsilon</th><th scope="col">Laminar</th></tr></thead><tbody><tr><th scope="row">Mixed layer before the baffle, 200 s</th><td>0.57 m</td><td>0.35 m</td><td>0.28 m</td></tr><tr><th scope="row">Mixed layer after the baffle, 300 s</th><td>1.66 m</td><td>1.29 m</td><td>1.40 m</td></tr><tr><th scope="row">Mixed layer after the baffle, 400 s</th><td>1.06 m</td><td>0.74 m</td><td>0.94 m</td></tr><tr><th scope="row">Middle of cell 2 at 300 s</th><td>145 °C</td><td>178 °C</td><td>168 °C</td></tr><tr><th scope="row">Bottom of cell 2 at 300 s</th><td>82 °C</td><td>63 °C</td><td>65 °C</td></tr><tr><th scope="row">Bottom of cell 2 reaches 100 °C</th><td>324 s</td><td>350 s</td><td>338 s</td></tr><tr><th scope="row">Outlet reaches 100 °C</th><td>348 s</td><td>370 s</td><td>360 s</td></tr><tr><th scope="row">Peak heat through the baffle plate</th><td>53.7 kW</td><td>60.8 kW</td><td>15.6 kW</td></tr></tbody></table>
+  <p>All three models agree on the main result: after the baffle the mixed layer is three to five times thicker than before it. The baffle itself mixes the oil, whatever model is used.</p>
+  <p>They disagree on the details. SST mixes the second cell more and brings hot oil to its bottom about 14 s earlier than the laminar model. The heat that passes through the baffle plate changes about four times between the models, so I do not use it as a result.</p>
+  <h2>What each model adds</h2>
+  <p>SST and k-epsilon add an eddy viscosity: extra mixing for the eddies that are smaller than the mesh. The laminar model adds none, so it only mixes by the flow the mesh can see.</p>
+  <figure><img src="notes/turbulence-models-eddy-anim.webp" alt="Eddy viscosity on the middle plane in SST and k-epsilon, 60 to 420 seconds" width="1200" height="338" loading="lazy"><figcaption><b>Figure 2.</b> Eddy viscosity, SST (left) and k-epsilon.</figcaption></figure>
+  <p>k-epsilon puts its mixing at the inlet jets and in the gap of the baffle. SST spreads a weaker mixing over both cells, also in the quiet second cell.</p>
+  <h2>What I learned</h2>
+  <p>Part of the extra mixing in SST comes from the start. The runs began from the default turbulence values, which are far too high for a still tank, and in the quiet second cell this turbulence fades slowly. The Fluent user's guide asks for a realistic starting turbulence, for example 1 to 10 % intensity.</p>
+  <section class="more"><h2>More notes</h2>
+  <a class="mi" href="note-stiffener-direction.html"><img src="notes/stiffener-pressure.jpg" alt="" loading="lazy"><div><span>December 2026 · Simulation</span><b>Effect of stiffener direction on a flat tank wall</b></div></a>
+  <a class="mi" href="note-thermocline-time-step.html"><img src="notes/thermocline.jpg" alt="" loading="lazy"><div><span>December 2026 · Simulation</span><b>Choosing the time step for a thermocline tank</b></div></a>
+  <a class="back" href="research.html">All R&amp;D Notes</a></section>
+</article>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <p><a href="mailto:ahmed.mahgoubu@gmail.com"><img src="images/foot-gmail.svg" alt="">ahmed.mahgoubu@gmail.com</a><a href="https://www.linkedin.com/in/ahmed-mahgoub-528918188"><img src="images/foot-linkedin.svg" alt="">LinkedIn</a></p>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
