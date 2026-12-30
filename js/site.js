@@ -56,7 +56,7 @@
   }
   function fit(){
     var phone=innerWidth<=760;
-    T.forEach(function(t){t.style.fontSize=t.style.whiteSpace='';if(phone&&!one(t,15.5,9.2))t.style.fontSize='10.4px';});
+    T.forEach(function(t){t.style.fontSize=t.style.whiteSpace='';if(phone&&!one(t,15.5,9.2)){var z=10.4;t.style.fontSize=z+'px';while(z>8&&t.offsetWidth>t.parentNode.clientWidth){z-=.2;t.style.fontSize=z+'px';}}});
     C.forEach(function(c){c.style.fontSize=c.style.whiteSpace='';if(phone)one(c,14.5,10);});
   }
   fit();if(document.fonts)document.fonts.ready.then(fit);var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;fit();}});
