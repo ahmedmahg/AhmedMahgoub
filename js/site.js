@@ -61,3 +61,16 @@
   }
   fit();if(document.fonts)document.fonts.ready.then(fit);var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;fit();}});
 })();
+
+// phone: the bar goes away while reading down and comes back as soon as the page moves up
+(function(){
+  var h=document.querySelector('header'), last=Math.max(0,scrollY);
+  if(!h) return;
+  addEventListener('scroll',function(){
+    var y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
+    if(innerWidth>860||y<130){h.classList.remove('away');last=y;return;}
+    if(Math.abs(y-last)<8) return;
+    h.classList.toggle('away',y>last);last=y;
+  },{passive:true});
+  h.addEventListener('focusin',function(){h.classList.remove('away');});
+})();
