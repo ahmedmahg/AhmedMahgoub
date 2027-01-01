@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2D vs 3D in Ansys Fluent: is 2D enough for a thermal battery | Ahmed Mahgoub</title>
+<meta name="description" content="The same thermal battery charge in 3D and on its middle plane in 2D, with 10 % of the cells and 9 % of the time.">
+<link rel="canonical" href="https://ahmedmahg.github.io/AhmedMahgoub/note-2d-vs-3d.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmedmahg.github.io/AhmedMahgoub/note-2d-vs-3d.html">
+<meta property="og:title" content="2D vs 3D in Ansys Fluent: is 2D enough for a thermal battery">
+<meta property="og:description" content="The same thermal battery charge in 3D and on its middle plane in 2D, with 10 % of the cells and 9 % of the time.">
+<meta property="og:image" content="https://ahmedmahg.github.io/AhmedMahgoub/notes/2d-vs-3d.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css?v=ecd507b3">
+<link rel="stylesheet" href="css/site.css?v=e9498b8e">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a href="index.html" class="logo"><img src="images/logo.svg" alt="">Ahmed Mahgoub</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars"></i></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html" class="active">R&amp;D Notes</a>
+      <a href="experience.html">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="cv.html">Certifications</a>
+      <a href="guide/index.html">Study Abroad Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+<article class="note">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i aria-hidden="true">›</i><a href="research.html">R&amp;D Notes</a><i aria-hidden="true">›</i><span aria-current="page">2D vs 3D in Ansys Fluent: is 2D enough for a thermal battery</span></nav>
+  <h1>2D vs 3D in Ansys Fluent: is 2D enough for a thermal battery</h1>
+  <p class="nd">January 2027 · Simulation</p>
+  <p class="nl">A 2D model runs in minutes, a 3D model in hours. I wanted to know what the 2D model gets right, and what it misses.</p>
+  <p>I simulated the same charge of a two-cell thermal battery twice: once in full 3D, and once on its middle plane in 2D. Same oil, same inlet and outlet, same insulation, same time steps, SST k-omega.</p>
+  <figure><img src="notes/2d-vs-3d-anim.webp" alt="Temperature in the 3D and 2D models with live temperature curves" width="1200" height="626"><figcaption><b>Figure 1.</b> The charge in 3D and 2D, 0 to 600 s.</figcaption></figure>
+  <p>Left: temperature in 3D. Right: temperature and flow in 2D, with the two probe lines A and B. Below each: the temperature along A and B, read at the same points in both models.</p>
+  <h2>The case</h2>
+  <table class="nt"><thead><tr><th scope="col">Item</th><th scope="col">3D</th><th scope="col">2D</th></tr></thead><tbody><tr><th scope="row">Model</th><td>Two tank cells and the baffle</td><td>Middle plane of the same</td></tr><tr><th scope="row">Cells</th><td>927,607</td><td>95,406 (10.3 %)</td></tr><tr><th scope="row">Calculation time</th><td>3 h 42 min 55 s</td><td>21 min 2 s (9.4 %)</td></tr><tr><th scope="row">Charge</th><td colspan="2">Oil at 250 °C into oil at 60 °C, 21.5 kg/s, 600 s</td></tr><tr><th scope="row">Walls</th><td colspan="2">Insulated, heat loss to air at 25 °C</td></tr><tr><th scope="row">Turbulence model</th><td colspan="2">SST k-omega</td></tr><tr><th scope="row">Software</th><td colspan="2">Ansys Fluent 17.2 and CFD-Post, run with journal scripts</td></tr></tbody></table>
+  <p>The hot oil enters through a pipe distributor whose jets leave sideways, out of the middle plane. So the 2D inlet brings the same flow per metre of width, with no push in the plane. The baffle plates are solid steel in both models, with the oil on both sides.</p>
+  <h2>Results</h2>
+  <table class="nt"><thead><tr><th scope="col">Result</th><th scope="col">3D</th><th scope="col">2D</th></tr></thead><tbody><tr><th scope="row">Bottom of cell 2 reaches 100 °C</th><td>324 s</td><td>324 s</td></tr><tr><th scope="row">Outlet reaches 100 °C</th><td>348 s</td><td>344 s</td></tr><tr><th scope="row">Mixed layer after the baffle, 300 s</th><td>1.66 m</td><td>1.63 m</td></tr><tr><th scope="row">Mixed layer after the baffle, 400 s</th><td>1.06 m</td><td>0.96 m</td></tr><tr><th scope="row">Peak heat through the baffle plate</th><td>53.7 kW</td><td>72.0 kW</td></tr></tbody></table>
+  <p>Along lines A and B, the 2D temperatures stay on average 3.3 °C from the 3D ones over the whole charge. The timing of the hot oil in the second cell is the same within 4 s. The heat through the baffle plate is 34 % higher in 2D.</p>
+  <h2>One default value</h2>
+  <p>The first 2D run did not look like this. It mixed the whole tank like a blender. The cause was the starting turbulence: the Fluent default (k = 1, omega = 1) gives an eddy viscosity of 820 Pa s, against 0.017 Pa s for the oil itself. In 3D this extra mixing fades within about a minute. In 2D it was still 64 times higher than in 3D at 114 s. Starting from k = 1e-6, so that the eddy viscosity equals the oil viscosity, brought the layers back.</p>
+  <h2>Conclusion</h2>
+  <p>For this tank, 2D is enough to compare how the hot and cold layers move and when, with a tenth of the cells and a tenth of the time. The heat that passes through the baffle plate still needs 3D.</p>
+  <section class="more"><h2>More notes</h2>
+  <a class="mi" href="note-turbulence-models.html"><img src="notes/turbulence-models.jpg" alt="" loading="lazy"><div><span>December 2026 · Simulation</span><b>Turbulence model comparison in Ansys Fluent</b></div></a>
+  <a class="mi" href="note-stiffener-direction.html"><img src="notes/stiffener-pressure.jpg" alt="" loading="lazy"><div><span>December 2026 · Simulation</span><b>Effect of stiffener direction on a flat tank wall</b></div></a>
+  <a class="mi" href="note-thermocline-time-step.html"><img src="notes/thermocline.jpg" alt="" loading="lazy"><div><span>December 2026 · Simulation</span><b>Choosing the time step for a thermocline tank</b></div></a>
+  <a class="back" href="research.html">All R&amp;D Notes</a></section>
+</article>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <p><a href="mailto:ahmed.mahgoubu@gmail.com"><img src="images/foot-gmail.svg" alt="">ahmed.mahgoubu@gmail.com</a><a href="https://www.linkedin.com/in/ahmed-mahgoub-528918188"><img src="images/foot-linkedin.svg" alt="">LinkedIn</a></p>
+  </div>
+</footer>
+
+<script src="js/site.js?v=9be69175"></script>
+</body>
+</html>
